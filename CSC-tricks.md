@@ -10,6 +10,7 @@ sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 star
 ```
 
 ### Requesting GPUs
+**Reminder:** It is not advisable to reserve a lot of GPUs from Puhti that will stay idle. Keep that in mind when using jupyter.
 The resource limits for immediately starting sessions are 1 core, 16 GB of memory, 7 days of time, and 160 GB disk space.
 With these limits the interactive session will start right away, but if you need more resources, especially GPUs, you have to request a session. The request will be set in the slurm queue like a normal slurm job waiting for an empty slot. For example, the following would be more suitable for running an ML task
 ```bash 
