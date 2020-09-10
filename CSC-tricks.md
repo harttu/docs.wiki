@@ -2,9 +2,9 @@
 **NOTE:** jupyter sessions won't work unless you have set ssh login using keys (no password): [setting-up-ssh-keys](https://docs.csc.fi/computing/connecting/#setting-up-ssh-keys)
 
 Jupyter sessions can be invoked via `sinteractive` command in Puhti: [interactive-usage](https://docs.csc.fi/computing/running/interactive-usage/)
-`sinteractive -i` will ask you the parameters you want for the session. Another option is to submit the parameters as arguments:
+`sinteractive -i` will ask you the parameters you want for the session. Another option is to submit the parameters as arguments.
 
-For example, the following will start jupyter-session with a time limit of 48 hours, 8Gb memory limit and 100 Gb of disk space, which will be erased at the end. 
+For example, the following will start jupyter-session with a time limit of 48 hours, 8Gb memory limit and 100 Gb of disk space, which will be erased at the end. <br/>
 `sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server`
 
 can reserve in maximum 1 core, with max 16 GB of memory, up to 7 days of time, and 160 GB 
@@ -25,6 +25,6 @@ sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 star
 `
 This will shortly present you two links. The first one you should run first in your terminal ( local , not Puhti ) and the other one in your web browser.
 
-Then after that you can choose a new notebook which is entitled venv. This is important:  
+**Important**: Then after that you can choose a new notebook which is entitled venv.  
 
 more information of setting venv can be found from  https://janakiev.com/blog/jupyter-virtual-envs/#add-virtual-environment-to-jupyter-notebook
