@@ -14,15 +14,16 @@ With limited resources the interactive session will start right away, but if you
 By default, the maximum run time is 24 hours and size of tmp dir is 32 GB.
 
 
-This will unfortunately run into troubles since jupyter will run in its own virtual environment. To fix that a working solution is the following:
-`
+### jupyter in virtual environment
+Unfortunately, the above commands will get you into trouble since jupyter will run in its own virtual environment and probably wont find the modules you want to use even when the seem to be available with `pip list` etc.. To fix that a working solution is the following:
+```bash
 cd dir
 module purge
 module load tensorflow # a module that has jupyter in it must be loaded 
 source venv/bin/activate
 python -m ipykernel install --user --name=venv  # this line will modify ~/.local/kernel/.json file, and set up the correct venv in it. 
 sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server # requires ssh keys
-`
+```
 This will shortly present you two links. The first one you should run first in your terminal ( local , not Puhti ) and the other one in your web browser.
 
 **Important**: Then after that you can choose a new notebook which is entitled venv.  
