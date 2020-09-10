@@ -20,7 +20,7 @@ Unfortunately, the above commands will get you into trouble since jupyter will r
 What must be done is running the following in venv prior to starting the session: `python -m ipykernel install --user --name=venv`. That will modify ~/.local/share/jupyter/kernels/venv dir, and set up the correct venv in it. The kernel.json file in that folder can be perhaps also edited manually to achieve the same effect.
 
 ```bash
-cd dir
+cd dir_to_project
 module purge
 module load tensorflow # a module that has jupyter in it must be loaded 
 source venv/bin/activate
