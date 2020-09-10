@@ -21,7 +21,7 @@ cd dir
 module purge
 module load tensorflow # a module that has jupyter in it must be loaded 
 source venv/bin/activate
-python -m ipykernel install --user --name=venv  # this line will modify ~/.local/kernel/.json file, and set up the correct venv in it. 
+python -m ipykernel install --user --name=venv  # this line will modify ~/.local/share/jupyter/kernels/venv dir, and set up the correct venv in it. Can be perhaps also done manually editing file kernel.json in it
 sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server # requires ssh keys
 ```
 This will shortly present you two links. The first one you should run first in your terminal ( local , not Puhti ) and the other one in your web browser.
