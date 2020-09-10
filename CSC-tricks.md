@@ -5,12 +5,16 @@ Jupyter sessions can be invoked via `sinteractive` command in Puhti: [interactiv
 `sinteractive -i` will ask you the parameters you want for the session. Another option is to submit the parameters as arguments.
 
 For example, the following will start jupyter-session with a time limit of 48 hours, 8GB memory limit and 100 GB of disk space, which will be erased at the end of the session. 
-```bash sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server```
+```bash 
+sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server
+```
 
 ### Requesting GPUs
 The resource limits for immediately starting sessions are 1 core, 16 GB of memory, 7 days of time, and 160 GB disk space.
 With these limits the interactive session will start right away, but if you need more resources, especially GPUs, you have to request a session. The request will be set in the slurm queue like a normal slurm job waiting for an empty slot. For example, the following would be more suitable for running an ML task
-```bash sinteractive --account project_2001426 --mem 16000 --gpu 1 start-jupyter-server ```
+```bash 
+sinteractive --account project_2001426 --mem 16000 --gpu 1 start-jupyter-server 
+```
 
 By default, the maximum run time is 24 hours and the size of tmp dir is 32 GB.
 
