@@ -1,20 +1,29 @@
 ## jupyter sessions in Puhti
-Jupyter sessions can be invoked via `sinteractive` command in Puhti: https://docs.csc.fi/computing/running/interactive-usage/
+*NOTE:* jupyter session won't work unless you have set ssh login using keys (no password): (setting-up-ssh-keys)[https://docs.csc.fi/computing/connecting/#setting-up-ssh-keys]
 
-For example the following will start jupyter-session with timelimit of 48 hours, 8Gb memory limit and 100 Gb of disk space. 
-sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server
+Jupyter sessions can be invoked via `sinteractive` command in Puhti: (interactive-usage)[https://docs.csc.fi/computing/running/interactive-usage/]
+`sinteractive -i` will ask you the parameters you want for the session. Another option is to submit the parameters as arguments:
 
-The limit for memory is 16 Gb and for time .. and space limit .... and more importantly gpus cannot be allocated. If you want to use more resources you have to request a session. It will be placed in the queue as normal slurms job. For example the following would be more suitable for running ML tasks
-sinteractive --account project_2001426 --mem 16000 --gpu 1 start-jupyter-server 
-By default the Maximum run time is 24 hours and size of tmp dir is 32 GB.
+For example, the following will start jupyter-session with a time limit of 48 hours, 8Gb memory limit and 100 Gb of disk space, which will be erased at the end. 
+`sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server`
 
-This will unfortunately run into troubles since jupyter will run in its own virtual environment. To fix that a working solutions is the following
+can reserve in maximum 1 core, with max 16 GB of memory, up to 7 days of time, and 160 GB 
+With limited resources the interactive session will start right away, but if you need more resources The limit for memory is 16 Gb and for time 7 days and space limit 160 Gb and 1 core. If you want to use more resources, especially CPUs, you have to request a session. The request will be set in the slurm queue as a normal slurm job waiting for an empty slot. For example, the following would be more suitable for running an ML task
+`sinteractive --account project_2001426 --mem 16000 --gpu 1 start-jupyter-server `
+
+By default, the maximum run time is 24 hours and size of tmp dir is 32 GB.
+
+
+This will unfortunately run into troubles since jupyter will run in its own virtual environment. To fix that a working solution is the following:
+`
 cd dir
 module purge
 module load tensorflow # a module that has jupyter in it must be loaded 
 source venv/bin/activate
 python -m ipykernel install --user --name=venv  # this line will modify ~/.local/kernel/.json file, and set up the correct venv in it. 
-sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server
+sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server # requires ssh keys
+`
+This will shortly present you two links. The first one you should run first in your terminal ( local , not Puhti ) and the other one in your web browser.
 
 Then after that you can choose a new notebook which is entitled venv. This is important:  
 
