@@ -1,7 +1,7 @@
 ## jupyter sessions in Puhti
-*NOTE:* jupyter session won't work unless you have set ssh login using keys (no password): (setting-up-ssh-keys)[https://docs.csc.fi/computing/connecting/#setting-up-ssh-keys]
+Ä*NOTE:** jupyter sessions won't work unless you have set ssh login using keys (no password): [setting-up-ssh-keys](https://docs.csc.fi/computing/connecting/#setting-up-ssh-keys)
 
-Jupyter sessions can be invoked via `sinteractive` command in Puhti: (interactive-usage)[https://docs.csc.fi/computing/running/interactive-usage/]
+Jupyter sessions can be invoked via `sinteractive` command in Puhti: [interactive-usage](https://docs.csc.fi/computing/running/interactive-usage/)
 `sinteractive -i` will ask you the parameters you want for the session. Another option is to submit the parameters as arguments:
 
 For example, the following will start jupyter-session with a time limit of 48 hours, 8Gb memory limit and 100 Gb of disk space, which will be erased at the end. 
