@@ -16,12 +16,15 @@ By default, the maximum run time is 24 hours and size of tmp dir is 32 GB.
 
 ### jupyter in virtual environment
 Unfortunately, the above commands will get you into trouble since jupyter will run in its own virtual environment and probably wont find the modules you want to use even when the seem to be available with `pip list` etc.. To fix that a working solution is the following:
+
+What must be done is the following: `python -m ipykernel install --user --name=venv`. That line will modify ~/.local/share/jupyter/kernels/venv dir, and set up the correct venv in it. The kernel.json file in that folder can be perhaps also edited manually to achieve the same effect.
+
 ```bash
 cd dir
 module purge
 module load tensorflow # a module that has jupyter in it must be loaded 
 source venv/bin/activate
-python -m ipykernel install --user --name=venv  # this line will modify ~/.local/share/jupyter/kernels/venv dir, and set up the correct venv in it. Can be perhaps also done manually editing file kernel.json in it
+python -m ipykernel install --user --name=venv  
 sinteractive --account project_2001234 --time 48:00:00 --mem 8000 --tmp 100 start-jupyter-server # requires ssh keys
 ```
 This will shortly present you two links. The first one you should run first in your terminal ( local , not Puhti ) and the other one in your web browser.
