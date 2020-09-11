@@ -36,5 +36,6 @@ ctx.drawImage(img,10,10);
 ```
 Fill rect
 ```javascript
+ctx.fillStyle = "#FF0000";
 ctx.fillRect(20, 20, 150, 100);
 ```
