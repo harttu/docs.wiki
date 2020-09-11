@@ -1,5 +1,5 @@
 ### Timers
 Set timeout
-```html
+```javascript
 setTimeout(function(){ alert("Hello"); }, 3000);
 ```
