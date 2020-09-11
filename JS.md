@@ -8,3 +8,8 @@ setTimeout(function(){ alert("Hello"); }, 3000);
 ```javascript
 Math.floor(Math.random() * 10);     // returns a random integer from 0 to 9
 ```
+
+### Deep copy
+```jaascript
+tiles = JSON.parse(JSON.stringify(tilesOrig))
+```
