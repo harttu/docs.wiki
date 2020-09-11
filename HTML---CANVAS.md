@@ -18,3 +18,19 @@ ctx.stroke();
 </body>
 </html>
 ```
+Draw line
+```html
+ctx.moveTo(0, 0);
+ctx.lineTo(200, 100);
+ctx.stroke();
+```
+Insert text
+```html
+ctx.font = "30px Arial";
+ctx.fillText("Hello World", 10, 50);
+```
+Display image
+```html
+var img = document.getElementById("scream");
+ctx.drawImage(img,10,10);
+```
