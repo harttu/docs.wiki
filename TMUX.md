@@ -1,3 +1,5 @@
+## Command line starters
+
 Open new session with name
 ```bash
 tmux new -s session-name
@@ -10,4 +12,13 @@ tmux a -t session-name
 Kill session
 ```bash
 tmux kill-session -t session-name
+```
+## Inside tmux
+Horizontal split
+```
+Ctrl + b + "
+```
+Vertical split
+```
+Ctrl + b + %
 ```
