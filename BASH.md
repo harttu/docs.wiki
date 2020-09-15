@@ -2,6 +2,18 @@
 ```bash
 set -euo pipefail  
 ```
+### for loop array
+```bash
+## define it
+distro=("redhat" "debian" "gentoo")
+ 
+## get length of $distro array
+len=${#distro[@]}
+ 
+## Use bash for loop 
+for (( i=0; i<$len; i++ )); do echo "${distro[$i]}" ; done
+```
+
 
 ### Best way to get command-line arguments
 https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
