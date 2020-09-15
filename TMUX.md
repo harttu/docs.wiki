@@ -22,3 +22,7 @@ Vertical split
 ```
 Ctrl + b + %
 ```
+Rename session
+```
+Ctrl + b + $
+```
