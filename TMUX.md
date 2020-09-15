@@ -1,0 +1,13 @@
+Open new session with name
+```bash
+tmux new -s session-name
+```
+Join to session
+```bash 
+tmux a -t session-name
+```
+
+Kill session
+```bash
+tmux kill-session -t session-name
+```
