@@ -1,3 +1,8 @@
+#### Make BASH script safer and make them stop at errors
+```bash
+set -euo pipefail  
+```
+
 ### Best way to get command-line arguments
 https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
 ```bash
