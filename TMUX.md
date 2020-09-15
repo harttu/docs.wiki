@@ -26,3 +26,16 @@ Rename session
 ```
 Ctrl + b + $
 ```
+Show time
+```
+Ctrl + b + t
+```
+#### Windows
+Kill window
+```
+Ctrl + b + &
+```
+New window
+```
+Ctrl + b + c
+```
