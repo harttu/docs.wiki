@@ -14,6 +14,17 @@ len=${#distro[@]}
 for (( i=0; i<$len; i++ )); do echo "${distro[$i]}" ; done
 ```
 
+### Function barebone
+```bash
+#!/bin/bash
+
+modify () {
+  echo "Hello $1" > &2 # write to stderr, to get on screen
+  echo "$1 is in love." # this will be captured
+  return 0 # only ints as return code, not necessary
+}
+modified_str=$(modify "Joe")
+```
 
 ### Best way to get command-line arguments
 https://stackoverflow.com/questions/192249/how-do-i-parse-command-line-arguments-in-bash
