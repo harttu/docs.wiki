@@ -8,7 +8,7 @@ git bundle create tmp.bundle --all
 du -sh tmp.bundle
 Close (but not exact:)
 
-git gc
+git gc # garbage collector
 du -sh .git/
 ```
 ## Some workflows
@@ -18,4 +18,5 @@ git reset
 git add . -A
 git commit -m "COMMIT TEXT"
 git push origin master
+git log
 ```
