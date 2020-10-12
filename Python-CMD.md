@@ -1,0 +1,10 @@
+### venv
+Create venv. It is better to run pip via python to ensure the correct version is being used
+```bash
+python3 -m venv venv_myproj
+```
+
+Command venv to use the current python interpreter. Will overwrite this to venv_myproj/pyenv.cfg
+```bash
+python3 -m venv --upgrade venv_myproj
+```
