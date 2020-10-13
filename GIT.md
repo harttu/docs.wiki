@@ -20,3 +20,29 @@ git commit -m "COMMIT TEXT"
 git push origin master
 git log
 ```
+## Misc.
+Deletes untracked objects
+```bash
+git prune
+```
+
+
+## .gitignore
+Some examples
+
+```bash
+data/*
+!data/labels.txt
+!data/train.txt
+!data/test.txt
+!data/dev.txt
+germeval-model/
+venv/
+logs/*
+s800/*
+s800Data
+models/*
+venv_transformers_/*
+runs/*
+jupyter.*
+```
