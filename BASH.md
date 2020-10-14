@@ -50,3 +50,28 @@ case $i in
 esac
 done
 ```
+
+### If examples
+For strings
+```bash
+#!/bin/bash
+ 
+str1="Hello Bash"
+str2="Hello Bash"
+ 
+if [ "$str1" == "$str2" ]; then
+    echo "Strings are equal"
+else
+    echo "Strings are not equal"
+fi
+```
+
+### Testing if file exists
+```bash
+if [ -f test.log ]; then
+ rm test.log
+fi
+
+[ -d "/path/to/dir" ] && echo "Directory /path/to/dir exists."
+[ ! -d "/path/to/dir" ] && echo "Directory /path/to/dir DOES NOT exists."
+```
