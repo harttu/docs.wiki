@@ -84,3 +84,9 @@ fi
 [ -d "/path/to/dir" ] && echo "Directory /path/to/dir exists."
 [ ! -d "/path/to/dir" ] && echo "Directory /path/to/dir DOES NOT exists."
 ```
+
+## RSYNC
+Copy and exclude
+```bash
+rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
+```
