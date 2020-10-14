@@ -13,7 +13,16 @@ len=${#distro[@]}
 ## Use bash for loop 
 for (( i=0; i<$len; i++ )); do echo "${distro[$i]}" ; done
 ```
-
+Or
+```bash
+#!/bin/bash
+# declare an array called array and define 3 vales
+array=( one two three )
+for i in "${array[@]}"
+do
+	echo $i
+done
+```
 ### Function barebone
 ```bash
 #!/bin/bash
