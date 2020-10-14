@@ -88,5 +88,5 @@ fi
 ## RSYNC
 Copy and exclude
 ```bash
-rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude
+rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude --exclude another_dir
 ```
