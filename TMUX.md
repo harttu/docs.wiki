@@ -39,3 +39,14 @@ New window
 ```
 Ctrl + b + c
 ```
+Next window
+```
+Ctrl + b + n
+```
+#### Copy-Paste 
+```
+Ctrl + b + [ # to into copy-paste mode
+Ctrl Space   # start selecting
+Alt + W      # copy text
+Ctrl + b + ] # paste text
+```
