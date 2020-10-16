@@ -25,7 +25,13 @@ Deletes untracked objects
 ```bash
 git prune
 ```
-
+## Editing the .gitignore file
+```bash
+nano .gitignore
+Run git rm -r --cached . 
+Run git add . 
+git commit -m "Commit message" or just git commit or continue working.
+```
 
 ## .gitignore
 Some examples
