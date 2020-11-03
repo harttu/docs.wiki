@@ -8,3 +8,8 @@ Command venv to use the current python interpreter. Will overwrite this to venv_
 ```bash
 python3 -m venv --upgrade venv_myproj
 ```
+
+Examine a generator
+```python
+next(iter(all_dataset))
+```
