@@ -11,3 +11,11 @@ Like cut, from one column to end
 ```
 awk '{for(i=3;i<=NF;++i)print $i}' 
 ```
+Filtering conllu-format
+```
+{
+if( /[pP]atients?|[pP]articipants?|[wW]oman|[wW]omen|^[mM]en\t|[gG]irls?|[bB]oys?|[pP]eoples?|[Cc]hild(ren)?|[Ii]nfants?|[Pp]ersons?/ ) { print $1"\tO"; } 
+else if ( /^$/ ) { print ""; } 
+else { print $1"\t"$2  }
+}
+```
