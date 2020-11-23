@@ -2,6 +2,12 @@
 ```bash
 set -euo pipefail  
 ```
+
+### Redirect STDERR to STDOUT
+```bash
+bash command_with_output_to_err > output.txt 2>&1
+```
+
 ### for loop array
 ```bash
 ## define it
