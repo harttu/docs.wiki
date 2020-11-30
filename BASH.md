@@ -2,6 +2,10 @@
 ```bash
 set -euo pipefail  
 ```
+### Search by date
+```bash
+find . -type f -ls | grep Nov
+```
 
 ### Redirect STDERR to STDOUT
 ```bash
