@@ -12,6 +12,26 @@ find . -type f -ls | grep Nov
 bash command_with_output_to_err > output.txt 2>&1
 ```
 
+### print only seconds, hours and minutes
+```bash
+date +"%T"
+```
+
+### Associative array
+```bash
+# ASSIGN
+declare -A array
+array[foo]=bar
+array[bar]=foo
+
+# LOOP
+for i in "${!array[@]}"
+do
+  echo "key  : $i"
+  echo "value: ${array[$i]}"
+done
+```
+
 ### for loop array
 ```bash
 ## define it
