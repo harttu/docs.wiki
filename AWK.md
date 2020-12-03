@@ -19,3 +19,15 @@ else if ( /^$/ ) { print ""; }
 else { print $1"\t"$2  }
 }
 ```
+Will match and print all he lines that matches the criteria
+```bash
+awk ' ~ "START" ||  ~ "modeldir" ||  ~ "accuracy"' *.out
+```
+Will match any of the criteria
+```bash
+awk ' ~ "START" ||  ~ "modeldir" ||  ~ "accuracy"' *.out
+```
+will match any crit
+```bash
+awk '$1 ~ "START" || $1 ~ "modeldir" || $1 ~ "accuracy"' *.out
+```
