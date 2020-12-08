@@ -6,6 +6,15 @@ set -euo pipefail
 ```bash
 find . -type f -ls | grep Nov
 ```
+### Determine if a parameter is empty
+```bash
+if [ -z "$var" ]
+then
+      echo "\$var is empty"
+else
+      echo "\$var is NOT empty"
+fi
+```
 
 ### Redirect STDERR to STDOUT
 ```bash
