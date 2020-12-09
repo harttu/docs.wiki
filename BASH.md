@@ -2,6 +2,17 @@
 ```bash
 set -euo pipefail  
 ```
+### Make program output to a variable
+```bash
+var=$(command-name-here) 
+var=$(command-name-here arg1) 
+var=$(/path/to/command) 
+var=$(/path/to/command arg1 arg2) ...
+var=`command-name-here` 
+var=`command-name-here arg1` 
+var=`/path/to/command` 
+var=`/path/to/command arg1 arg2`
+```
 ### Search by date
 ```bash
 find . -type f -ls | grep Nov
