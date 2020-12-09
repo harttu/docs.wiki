@@ -124,6 +124,11 @@ else
     echo "Strings are not equal"
 fi
 ```
+-eq	is equal to if [ "$a" -eq "$b" ]
+-ne	is not equal to if [ "$a" -ne "$b" ]
+-gt	is greater than if [ "$a" -gt "$b" ]
+-ge	is greater than or equal to if [ "$a" -ge "$b" ]
+-lt	is less than if [ "$a" -lt "$b" ]
 
 ### Testing if file exists
 ```bash
