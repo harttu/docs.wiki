@@ -1,0 +1,1 @@
+Levynhallinta työkalu: Diskmgmt
