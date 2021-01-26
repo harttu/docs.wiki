@@ -11,6 +11,11 @@ Like cut, from one column to end
 ```
 awk '{for(i=3;i<=NF;++i)print $i}' 
 ```
+Use custom field separator
+```bash
+cat tmp | awk 'BEGIN {FS="\t"}; {print $1}'
+```
+
 Filtering conllu-format
 ```
 {
