@@ -145,3 +145,11 @@ Copy and exclude
 ```bash
 rsync -av --progress sourcefolder /destinationfolder --exclude thefoldertoexclude --exclude another_dir
 ```
+
+# do math
+https://www.shell-tips.com/bash/math-arithmetic-calculation/
+```bash
+i=4
+e=7
+$((i-1+e))
+```
