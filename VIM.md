@@ -31,3 +31,8 @@ Find each occurrence of 'foo' (in all lines), and replace it with 'bar'.
 Change each 'foo' to 'bar', but ask for confirmation first.
 :%s/\<foo\>/bar/gc
 Change only whole words exactly matching 'foo' to 'bar'; ask for confirmation.
+
+Search and replace but ask first
+```vim
+:%s/foo/bar/gc
+```
