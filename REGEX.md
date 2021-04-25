@@ -1,3 +1,4 @@
+```
 POSIX class	similar to	meaning
 [:upper:]	[A-Z]	uppercase letters
 [:lower:]	[a-z]	lowercase letters
@@ -12,3 +13,4 @@ POSIX class	similar to	meaning
 [:graph:]	[^ [:cntrl:]]	graphic characters (all characters which have graphic representation)
 [:print:]	[[:graph:] ]	graphic characters and space
 [:word:]	[[:alnum:]_]	Alphanumeric characters with underscore character _, meaning alnum + _. It is a bash specific character class.
+```
