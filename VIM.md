@@ -36,3 +36,10 @@ Search and replace but ask first
 ```vim
 :%s/foo/bar/gc
 ```
+
+### vimdiff
+You can use the following basic commands to merge:
+```vim
+do %- Get changes from other window into the current window.
+dp %- Put the changes from current window into th
+```
