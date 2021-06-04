@@ -15,6 +15,11 @@ Use custom field separator
 ```bash
 cat tmp | awk 'BEGIN {FS="\t"}; {print $1}'
 ```
+Use gsub
+```
+for i in *; do echo $i | awk '{ old=$0; gsub(/\_gold/,"",$0); print old" "$0 ;}'│ich deserves special attention in biofortification of food crops with Zn. 
+; done 
+```
 
 Filtering conllu-format
 ```
