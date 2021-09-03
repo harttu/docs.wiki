@@ -16,3 +16,10 @@ my_list %>% map(mean)
 # same as
 map(my_list,mean)
 ```
+
+```R
+# MARGIN one stands for row wise
+ apply(X = data_table_goes_here, MARGIN = 1, FUN = function(rivi) {
+rivi$VARIABLE_NAME ...
+}  
+```
