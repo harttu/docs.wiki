@@ -50,3 +50,5 @@ Ctrl Space   # start selecting
 Alt + W      # copy text
 Ctrl + b + ] # paste text
 ```
+Mouse
+And make sure that you have set -g mouse on in your .tmux.conf file, and that you have sourced the file. You really don't need the other conf line in the question.
