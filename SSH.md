@@ -21,3 +21,9 @@ ssh -i ~/.ssh/mykey -p 22 user@host
 scp -P 22
 ```
 
+## SSH tunnels
+To start SSH tunneling on unix, open your terminal and enter the following command —
+```bash
+ssh -NL 1234:localhost:1234 username@172.26.36.128
+ssh -NL 1234:localhost:1234 -i /path/to/private_key
+```
