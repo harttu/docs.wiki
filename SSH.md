@@ -25,7 +25,7 @@ scp -P 22
 Link: https://medium.com/@apbetahouse45/how-to-run-jupyter-notebooks-on-remote-server-part-1-ssh-a2be0232c533
 To start SSH tunneling on unix, open your terminal and enter the following command —
 
-
+[Parameter explanation](https://explainshell.com/explain?cmd=ssh+-L+-N+-f+-l)
 ```bash
 ssh -NL 1234:localhost:1234 username@172.26.36.128
 ssh -NL 1234:localhost:1234 -i /path/to/private_key
