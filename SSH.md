@@ -15,3 +15,9 @@ ssh-copy-id -i ~/.ssh/mykey -p 22 user@host
 ```bash
 ssh -i ~/.ssh/mykey -p 22 user@host
 ```
+
+## scp - copy files
+```bash
+scp -P 22
+```
+
