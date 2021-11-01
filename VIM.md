@@ -43,3 +43,18 @@ You can use the following basic commands to merge:
 do %- Get changes from other window into the current window.
 dp %- Put the changes from current window into th
 ```
+
+### Toggle autoindent when you paste code
+```vim
+:set paste
+```
+Then paste your code. Note that the text in the tooltip now says -- INSERT (paste) --.
+
+After you pasted your code, turn off the paste-mode, so that auto-indenting when you type works correctly again.
+```vim
+:set nopaste
+```
+However, I always found that cumbersome. That's why I map <F3> such that it can switch between paste and nopaste modes while editing the text! I add this to .vimrc
+```vim
+set pastetoggle=<F3>
+```
