@@ -18,7 +18,7 @@ ssh -i ~/.ssh/mykey -p 22 user@host
 
 ## scp - copy files
 ```bash
-scp -P 22
+scp -P 22 <Username>@<IPorHost>:<PathToFile>   <LocalFileLocation>
 ```
 
 ## SSH tunnels
