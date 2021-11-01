@@ -13,3 +13,13 @@ Examine a generator
 ```python
 next(iter(all_dataset))
 ```
+
+Start with better debugging
+```bash
+CUDA_LAUNCH_BLOCKING=1 python train.py
+```
+
+use only certain GPUs
+```bash
+
+```
