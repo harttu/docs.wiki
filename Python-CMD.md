@@ -20,6 +20,8 @@ CUDA_LAUNCH_BLOCKING=1 python train.py
 ```
 
 use only certain GPUs
-```bash
-
+```python
+# in jupyter notebook
+%env CUDA_DEVICE_ORDER=PCI_BUS_ID
+%env CUDA_VISIBLE_DEVICES="1"
 ```
