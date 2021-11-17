@@ -1,3 +1,21 @@
+##dbplyr 
+```R
+#
+## Viritetään yhteys PostgreSQL-serveriin
+con <- DBI::dbConnect(RPostgreSQL::PostgreSQL(), 
+host = "TIETOKANTA",
+user = "KAYTTIS",
+password = readLines("SALASANAFILU"))
+
+palvelut_db <- dplyr::tbl(con,
+                          dbplyr::in_schema('stage_ura','mv_palv'))
+
+palvelut_db %>% 
+  dplyr::mutate(vuosi := year(tapahtuma_aikaleima) ) %>%
+  dplyr::filter( 2015 <= vuosi && vuosi <= 2020 ) %>%  
+ collect() -> muuttuja
+```
+
 # # purrr
 ```R
 # general idea of map
