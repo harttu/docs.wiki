@@ -1,6 +1,6 @@
 ### lauseiden irrotus
-
 ```R
+  #
   ## Apufuktio, jolla irroitetaan regexeja lausunnoista ymparistoineen ja muotoillaan tulokset omille riveilleen, nopia
   {
     
@@ -76,22 +76,66 @@
         dplyr::mutate( ETSITTAVA_REGEX   := ARG_regex_sana ) %>%
         dplyr::mutate( PAIKAN_PITUUS     := str_length(ARG_regex_sana) ) %>%
 #        browser() %>%
-        dplyr::mutate( PAIKAN_ALKU       := unlist( lapply(STR_PAIKAT2, function(x) x[["start"]] ) ) ) %>%
+        dplyr::mutate( PAIKAN_ALKU          := unlist( lapply(STR_PAIKAT2, function(x) x[["start"]] ) ) ) %>%
         pipe_message("'start' irrotettu omaksi sarakkeeksi") %>%
-        dplyr::mutate( PAIKAN_LOPPU      := PAIKAN_ALKU + PAIKAN_PITUUS ) %>%
-        dplyr::mutate( LAUSEEN_ALKU_RAW  := PAIKAN_ALKU - YMPARISTON_PITUUS ) %>%
-        dplyr::mutate( LAUSEEN_ALKU      := ifelse(LAUSEEN_ALKU_RAW < 0, 0, LAUSEEN_ALKU_RAW) ) %>%
-        dplyr::mutate( LAUSEEN_LOPPU     := PAIKAN_LOPPU + YMPARISTON_PITUUS) %>%#%T>%
+        dplyr::mutate( PAIKAN_LOPPU         := PAIKAN_ALKU + PAIKAN_PITUUS ) %>%
+        dplyr::mutate( TEKSTIALUE_ALKU_RAW  := PAIKAN_ALKU - YMPARISTON_PITUUS ) %>%
+        dplyr::mutate( TEKSTIALUE_ALKU      := ifelse(TEKSTIALUE_ALKU_RAW < 0, 0, TEKSTIALUE_ALKU_RAW) ) %>%
+        dplyr::mutate( TEKSTIALUE_LOPPU     := PAIKAN_LOPPU + YMPARISTON_PITUUS) %>%#%T>%
         pipe_message("vielä edessä lauseiden irroitus") %>%
-        dplyr::mutate(LOUHITTU_LAUSE_RAW := str_sub(!!sym(ARG_teksti_sarake), start=LAUSEEN_ALKU, end=LAUSEEN_LOPPU) ) %>%
-        dplyr::mutate(LOUHITTU_LAUSE     := str_replace(LOUHITTU_LAUSE_RAW,fixed(ARG_regex_sana,ignore_case = T),toupper(ARG_regex_sana)) ) %>%
+        dplyr::mutate(LOUHITTU_TEKSTIALUE_RAW := str_sub(!!sym(ARG_teksti_sarake), start=TEKSTIALUE_ALKU, end=TEKSTIALUE_LOPPU) ) %>%
+        dplyr::mutate(LOUHITTU_LAUSE := "alustus") %>%
+   #     browser() %>%
+        dplyr::mutate(LOUHITTU_LAUSE_RAW := str_extract(dplyr::pull(.,LOUHITTU_TEKSTIALUE_RAW),
+                                                     regex(
+                                                      paste0('[^.]*',ARG_regex_sana,"[^.]*"), 
+                                                      ignore_case = T) ) )   %>%
+        dplyr::mutate(LOUHITTU_LAUSE := trimws(str_replace(LOUHITTU_LAUSE_RAW,
+                                                    fixed(ARG_regex_sana,ignore_case = T),toupper(ARG_regex_sana)) ) ) %>%
+        dplyr::mutate(LOUHITTU_TEKSTIALUE := str_replace(LOUHITTU_TEKSTIALUE_RAW,fixed(ARG_regex_sana,ignore_case = T),toupper(ARG_regex_sana))  )%>%
+    #    browser() %>%        
         pipe_message("   Valmista tuli") %>%
-        dplyr::select(c("LOUHITTU_LAUSE",dplyr::all_of(ARG_sarakkeet)) ) ->
+        dplyr::select(c("LOUHITTU_LAUSE","LOUHITTU_TEKSTIALUE",dplyr::all_of(ARG_sarakkeet)) ) %>%
+        dplyr::arrange(HENKILOTUNNUS ) ->
           loppu_tulos
-        
+#        ?str_replace
         return(loppu_tulos)
     } 
-}
+  }
+#fixed(paste0("[A-Z].*","ARG","\\."),ignore_case = T)
+  ##
+  #
+
+  {
+
+    regex_sanoja = list(
+          c(SANA="syndrooma"     , REG="syndr"),
+          c(SANA="mikrokefalia"  , REG="mikrokefa"),
+          c(SANA="makrokefalia"  , REG="makrokefa"),
+          c(SANA="malformaatio"  , REG="malform"),
+          c(SANA="dysplasia"     , REG="dysplas"),
+          c(SANA="heterotopia"   , REG="heterotop"),
+          c(SANA="agenesia"      , REG="agenes"),
+          c(SANA="hypoplasia"    , REG="hypoplas"),
+          c(SANA="hydrokefalus"  , REG="hydrokefa"),
+          c(SANA="skitsenkefalia", REG="skitsenkefa")
+        )    
+
+    haku_tulokset = data.table();
+    for(reg_sana in regex_sanoja) {
+      irrota_lauseet(tmp,reg_sana["REG"]) ->
+        haun_tulos
+      if(nrow(haun_tulos) != 0)
+      {
+        cbind(haun_tulos,ETSITTAVA_SANA=reg_sana["SANA"]) ->
+          haun_tulos
+        rbind(haku_tulokset,
+              haun_tulos
+              )->
+                haku_tulokset
+      }
+    }
+  }
 ```
 
 
