@@ -1,4 +1,5 @@
 ### syntymapaiva
+```R
 syntymapaiva_hetusta <- function(hetu){
     #      1234567
     # esim 011142-123K
@@ -11,7 +12,7 @@ syntymapaiva_hetusta <- function(hetu){
     syntymapaiva = as.Date(paste0(vuosi,"-",kuukausi,"-",paiva))
     syntymapaiva
 }
-
+```
 
 ### lauseiden irrotus
 ```R
