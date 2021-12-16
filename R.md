@@ -1,3 +1,18 @@
+### syntymapaiva
+syntymapaiva_hetusta <- function(hetu){
+    #      1234567
+    # esim 011142-123K
+    vuosiloppu  = str_sub(hetu,5,6)
+    vuosimerkki = str_sub(hetu,7,7)
+    vuosialku   = ifelse(vuosimerkki == '+', '18', ifelse(vuosimerkki == '-', '19','20' ) )
+    vuosi = paste0(vuosialku,vuosiloppu)
+    paiva = str_sub(hetu,1,2)
+    kuukausi = str_sub(hetu,3,4)
+    syntymapaiva = as.Date(paste0(vuosi,"-",kuukausi,"-",paiva))
+    syntymapaiva
+}
+
+
 ### lauseiden irrotus
 ```R
   #
