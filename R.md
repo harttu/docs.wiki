@@ -159,7 +159,7 @@ syntymapaiva_hetusta <- function(hetu){
 ```R
 #
 ## Viritetään yhteys PostgreSQL-serveriin
-con <- DBI::dbConnect(RPostgreSQL::PostgreSQL(), 
+con <- DBI::dbConnect(RPostgres::Postgres, 
 host = "TIETOKANTA",
 user = "KAYTTIS",
 password = readLines("SALASANAFILU"))
@@ -170,7 +170,9 @@ palvelut_db <- dplyr::tbl(con,
 palvelut_db %>% 
   dplyr::mutate(vuosi := year(tapahtuma_aikaleima) ) %>%
   dplyr::filter( 2015 <= vuosi && vuosi <= 2020 ) %>%  
- collect() -> muuttuja
+  dplyr::inner_join(head(dgn_min_ika_histologiset_CBC,10),by="HENKILOTUNNUS",copy=TRUE) %>%
+  head(50) %>%
+  dplyr::collect() -> tmp
 ```
 
 # # purrr
