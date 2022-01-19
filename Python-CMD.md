@@ -27,6 +27,8 @@ use only certain GPUs
 ```
 
 ```python
+
+### Pass list from CMD
 Don't reinvent the wheel. Use the argparse module, be explicit and pass in actual lists of parameters
 
 import argparse
@@ -58,3 +60,6 @@ $ python my_app.py --listb 5 6 7 8 --lista  1 2 3 4
 lista: [1, 2, 3, 4]
 listb: [5.0, 6.0, 7.0, 8.0]
 ```
+
+### *argv ja **args
+[https://www.digitalocean.com/community/tutorials/how-to-use-args-and-kwargs-in-python-3](https://www.digitalocean.com/community/tutorials/how-to-use-args-and-kwargs-in-python-3)
