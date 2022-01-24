@@ -1,3 +1,7 @@
+### sapply - vector apply
+```R
+pitkassa_muodossa_alle_viisi_turva = sapply(pitkassa_muodossa,function(sarake){ifelse(sarake > 5,as.character(sarake), ifelse(sarake == 0,"0","<=5"))})```
+
 ### not-in operaattori
 ```R
 `%notin%` <- Negate("%in%")
