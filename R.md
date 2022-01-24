@@ -1,3 +1,12 @@
+### not-in operaattori
+```R
+`%notin%` <- Negate("%in%")
+"ville" %notin% c("janne","jorma")
+"ville" %notin% c("janne","jorma","ville")
+c("julia","ville") %notin% c("janne","jorma","ville")
+c("julia","ville") %in% c("janne","jorma","ville")
+```
+
 ### syntymapaiva
 ```R
 syntymapaiva_hetusta <- function(hetu){
