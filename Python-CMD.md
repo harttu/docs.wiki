@@ -8,6 +8,11 @@ Command venv to use the current python interpreter. Will overwrite this to venv_
 ```bash
 python3 -m venv --upgrade venv_myproj
 ```
+### jupyter
+```bash
+jupyter notebook --port=1234 --no-browser --ip='*' --NotebookApp.token='' --NotebookApp.password=''
+```
+
 
 Examine a generator
 ```python
