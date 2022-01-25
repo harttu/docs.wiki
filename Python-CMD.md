@@ -1,3 +1,14 @@
+### free memory pytorch
+if you just set object that uses a lot of memory to None like this:
+```python
+obj = None
+gc.collect() # Python thing
+```
+If you still would like to see it clear from Nvidea smi or nvtop you may run:
+```python
+torch.cuda.empty_cache() # PyTorch thing
+```
+
 ### venv
 Create venv. It is better to run pip via python to ensure the correct version is being used
 ```bash
