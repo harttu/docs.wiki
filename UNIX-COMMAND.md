@@ -1,5 +1,11 @@
 # Some unix commands
 
+## jq - JSON
+https://www.baeldung.com/linux/jq-command-json
+```
+cat json.txt | jq '.fruit'
+```
+
 ## curl
 ```bash
 curl -F ‘data=@path/to/local/file’ UPLOAD_ADDRESS
