@@ -1,4 +1,12 @@
 # VIM
+
+### Tab-hell
+```vim
+:set tabstop=4
+:set shiftwidth=4
+:set expandtab
+```
+
 ### VIM: vasemmalle uusi split ikkuna
 Ctrl + w ja v
 
