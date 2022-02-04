@@ -1,3 +1,18 @@
+### Pandas
+https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html
+```python
+from sqlalchemy import create_engine
+engine = create_engine('postgresql://kayttis:salasana@localhost:5432/mydatabase')
+
+
+
+from sqlalchemy import create_engine
+engine = create_engine('sqlite://', echo=False)
+df.to_sql('users', con=engine)
+engine.execute("SELECT * FROM users").fetchall()
+```
+
+
 ### model eval
 model.eval() is a kind of switch for some specific layers/parts of the model that behave differently during training and inference (evaluating) time. For example, Dropouts Layers, BatchNorm Layers etc. You need to turn off them during model evaluation, and .eval() will do it for you. In addition, the common practice for evaluating/validation is using torch.no_grad() in pair with model.eval() to turn off gradients computation:
 
