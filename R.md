@@ -1,3 +1,19 @@
+### Aikaerotuksen laskeminen
+```R
+
+time_length(difftime(as.Date("2000-01-01"),as.Date("1999-01-01")),"years" ) # 1 
+time_length(difftime(as.Date("2001-01-01"),as.Date("2000-01-01")),"years" ) # 1.00274
+time_length(difftime(as.Date("2001-01-01"),as.Date("1999-01-01")),"years" ) # 2.00274
+
+
+difftime(as.Date("2000-01-01"),as.Date("1999-01-01"),units="weeks" )  # 365 / 7 = 52.14286
+difftime(as.Date("2001-01-01"),as.Date("2000-01-01"),units="weeks" )  # 366 / 5 = 52.28571
+difftime(as.Date("2002-01-01"),as.Date("2001-01-01"),units="weeks" ) # 52.14286
+difftime(as.Date("2003-01-01"),as.Date("2002-01-01"),units="weeks" ) # 52.14286
+difftime(as.Date("2004-01-01"),as.Date("2003-01-01"),units="weeks" ) # 52.14286
+difftime(as.Date("2005-01-01"),as.Date("2004-01-01"),units="weeks" ) # 52.28571
+```
+
 ### sapply - vector apply
 ```R
 pitkassa_muodossa_alle_viisi_turva = sapply(pitkassa_muodossa,function(sarake){ifelse(sarake > 5,as.character(sarake), ifelse(sarake == 0,"0","<=5"))})```
