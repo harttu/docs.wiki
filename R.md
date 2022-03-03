@@ -1,3 +1,10 @@
+### Pakettien asennus
+Tietyn versionumeron asennus: https://support.rstudio.com/hc/en-us/articles/219949047-Installing-older-versions-of-packages
+```R
+packageurl <- "http://cran.r-project.org/src/contrib/Archive/ggplot2/ggplot2_0.9.1.tar.gz"
+install.packages(packageurl, repos=NULL, type="source")
+```
+
 ### Aikaerotuksen laskeminen
 ```R
 
