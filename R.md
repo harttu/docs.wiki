@@ -209,6 +209,8 @@ palvelut_db %>%
   dplyr::inner_join(head(dgn_min_ika_histologiset_CBC,10),by="HENKILOTUNNUS",copy=TRUE) %>%
   head(50) %>%
   dplyr::collect() -> tmp
+
+# by = c("a" = "b"), kun on eri nimikkeet
 ```
 
 # # purrr
