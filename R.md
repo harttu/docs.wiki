@@ -211,6 +211,17 @@ palvelut_db %>%
   dplyr::collect() -> tmp
 
 # by = c("a" = "b"), kun on eri nimikkeet
+
+labrat_db %>%  
+  dplyr::inner_join(kohortti_suodatettu_db, by=c("henkilotunnus" = "hetu")) %>% 
+  dplyr::filter( grepl('brca', tutkimus, ignore.case = T ) | grepl('brca', paatutkimuspaketti, ignore.case = T ) ) %>% # WHERE (("tutkimus") ~ ('brca'))
+  dplyr::show_query()
+
+labrat_db %>%  
+  dplyr::inner_join(kohortti_suodatettu_db, by=c("henkilotunnus" = "hetu")) %>% 
+  dplyr::filter( sql("(\"tutkimus\") ~* ('brca') OR (\"paatutkimuspaketti\") ~* ('brca')") ) #%>%
+  dplyr::show_query()
+
 ```
 
 # # purrr
