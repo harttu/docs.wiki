@@ -1,16 +1,16 @@
 ### Kantaan kirjoitus
 ```R
-  ## SQL, tykkää pienistä kirjaimista
-  names(valmis) = tolower(names(valmis) )
+## SQL, tykkää pienistä kirjaimista
+names(valmis) = tolower(names(valmis) )
   
-  DBI::dbWriteTable(con, SQL("tekstitykki.metastaasiprojekti_lauseita_v2"), valmis, overwrite=T, row.names = T )
-  palvelut_db <- dplyr::tbl(con,
-                            dbplyr::in_schema('tekstitykki','metastaasiprojekti_lauseita_v2'))
+DBI::dbWriteTable(con, SQL("tekstitykki.metastaasiprojekti_lauseita_v2"), valmis, overwrite=T, row.names = T )
+palvelut_db <- dplyr::tbl(con,
+                          dbplyr::in_schema('tekstitykki','metastaasiprojekti_lauseita_v2'))
   
-  palvelut_db %>% 
-    head(50) %>% 
-    collect() %>% 
-      View
+palvelut_db %>% 
+  head(50) %>% 
+  collect() %>% 
+    View
 ```
 
 
