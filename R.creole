@@ -1,3 +1,11 @@
+### purrr:map2
+Sama kuin pythonin zip
+
+### Skeemojen luku
+```R
+dbGetQuery(yhteys, "SELECT nspname FROM pg_catalog.pg_namespace")
+```
+
 ### Kantaan kirjoitus
 ```R
 names(valmis) = tolower(names(valmis) )  # SQL, tykkää pienistä kirjaimista
