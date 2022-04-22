@@ -1,3 +1,9 @@
+
+Hetujen etsiminen
+```r
+(?:(?<=^)|(?<=[^\d]))[0-9]{6,6}[A-][0-9]{3,3}[0-9A-Z](?:(?=[^0-9A-Za-z])|(?=$))
+```
+
 ```
 POSIX class	similar to	meaning
 [:upper:]	[A-Z]	uppercase letters
