@@ -1,5 +1,10 @@
 ### Some examples
 
+Muutetaan |*key*|value| muoto JSONiksi
+```bash
+cat tiketti_2236.txt | awk 'BEGIN {FS="|"}; {print "\""$2"\":\""$3"\","}'
+```
+
 From csv to JSON
 ```bash
 cat SR-2210.tsv | awk 'BEGIN {FS="\t"; print "{"} {print "\t\"" $1 "\" : \"" $2 "\", "} ENDFILE {print "\t\"" LOPPU "\" : \"" LOPPU "\" " } END { print "}"}' | jq
