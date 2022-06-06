@@ -30,3 +30,8 @@ To start SSH tunneling on unix, open your terminal and enter the following comma
 ssh -NL 1234:localhost:1234 username@172.26.36.128
 ssh -NL 1234:localhost:1234 -i /path/to/private_key
 ```
+
+fNT parametri avaa komennon taustalle
+```bash
+ssh -fNT -L 8888:localhost:8888 user@hostname
+```
