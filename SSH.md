@@ -8,7 +8,7 @@ ssh-keygen
 
 ### Copy to remote server
 ```bash
-ssh-copy-id -i ~/.ssh/mykey -p 22 user@host
+ssh-copy-id -i ~/.ssh/mykey.pub -p 22 user@host # private key is never copied
 ```
 
 ### test
