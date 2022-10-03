@@ -1,4 +1,10 @@
 # GIT
+
+Gitin SSH debug
+```bash
+GIT_SSH_COMMAND="ssh -v" git clone example
+```
+
 ## Size of the repo 
 (https://stackoverflow.com/questions/8185276/find-size-of-git-repository)
 
