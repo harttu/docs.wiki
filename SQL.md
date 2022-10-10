@@ -1,5 +1,12 @@
 ##PostgreSQL
 
+Funktioita
+```sql
+CHARACTER_LENGTH() -- is a synonym for CHAR_LENGTH().
+DATE_PART("year",tapahtuma_aikaleima)
+```
+
+
 Näytä skeemat
 ```sql
 SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA
