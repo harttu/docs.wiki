@@ -23,6 +23,12 @@ Like cut, from one column to end
 ```
 awk '{for(i=3;i<=NF;++i)print $i}' 
 ```
+
+Take first column, insert sep and add the rest of the row
+```awk
+awk '{ printf $1"\t"; for(i=2;i<=NF;++i)printf $i" "; print ""}' ICD8.txt
+```
+
 Use custom field separator
 ```bash
 cat tmp | awk 'BEGIN {FS="\t"}; {print $1}'
