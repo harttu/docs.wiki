@@ -4,7 +4,11 @@ https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html
 from sqlalchemy import create_engine
 engine = create_engine('postgresql://kayttis:salasana@localhost:5432/mydatabase')
 
-
+Koko näytön leveys
+import pandas as pd
+pd.set_option('display.max_rows', 500)
+pd.set_option('display.max_columns', 500)
+pd.set_option('display.width', 1000)
 
 from sqlalchemy import create_engine
 engine = create_engine('sqlite://', echo=False)
