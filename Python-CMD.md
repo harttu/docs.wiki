@@ -56,6 +56,26 @@ python3 -m venv --upgrade venv_myproj
 jupyter notebook --port=1234 --no-browser --ip='*' --NotebookApp.token='' --NotebookApp.password=''
 ```
 
+FROM : https://janakiev.com/blog/jupyter-virtual-envs/
+Next you can add your virtual environment to Jupyter by typing:
+
+python -m ipykernel install --user --name=myenv
+This should print the following:
+
+Installed kernelspec myenv in /home/user/.local/share/jupyter/kernels/myenv
+In this folder you will find a kernel.json file which should look the following way if you did everything correctly:
+
+{
+ "argv": [
+  "/home/user/anaconda3/envs/myenv/bin/python",
+  "-m",
+  "ipykernel_launcher",
+  "-f",
+  "{connection_file}"
+ ],
+ "display_name": "myenv",
+ "language": "python"
+}
 
 Examine a generator
 ```python
