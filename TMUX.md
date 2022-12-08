@@ -64,3 +64,6 @@ And make sure that you have set -g mouse on in your .tmux.conf file, and that yo
 :resize-pane -L 10 (Resizes the current pane left by 10 cells)
 :resize-pane -R 10 (Resizes the current pane right by 10 cells)
 ```
+
+#### Scrolling
+To scroll within history of the output You would use ^b + [ You can then use M+V to page up and ^V to page down. I don't know if You can use the real PgUp and PgDown though. My terminal does not send these keys to the tmux. Instead it scrolls itself and not the tmux history.
