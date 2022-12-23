@@ -5,6 +5,26 @@ Create a new venv
 python3 -m venv /path/to/new/virtual/environment
 ```
 
+### Use on Jupyter
+```bash
+pip install --user ipykernel                    # provides IPython kernel for Jupyter
+python -m ipykernel install --user --name=myenv # add new venv to IPython
+```
+This makes the following:
+Installed kernelspec myenv in /home/user/.local/share/jupyter/kernels/myenv
+In this folder you will find a kernel.json file which should look the following way if you did everything correctly:
+{
+ "argv": [
+  "/home/user/anaconda3/envs/myenv/bin/python",
+  "-m",
+  "ipykernel_launcher",
+  "-f",
+  "{connection_file}"
+ ],
+ "display_name": "myenv",
+ "language": "python"
+}
+
 ### Pandas
 https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html
 ```python
