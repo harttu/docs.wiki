@@ -1,3 +1,10 @@
+### Virtual Environments
+
+Create a new venv
+```bash
+python3 -m venv /path/to/new/virtual/environment
+```
+
 ### Pandas
 https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_sql.html
 ```python
