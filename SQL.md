@@ -1,5 +1,14 @@
 ##PostgreSQL
 
+### psql
+```psql
+\l -- Listaa tietokannat
+\c postgres -- Ottaa yhteyden tietokantaan postgres
+\dn -- Listaa tietokannassa olevat skeemat
+\dt -- Listaa tietokannassa olevat taulut
+\dS taulun_nimi -- Tulostaa tauluun liittyvät tiedot
+```
+
 Funktioita
 ```sql
 CHARACTER_LENGTH() -- is a synonym for CHAR_LENGTH().
