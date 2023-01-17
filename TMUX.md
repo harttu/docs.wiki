@@ -8,6 +8,10 @@ Join to session
 ```bash 
 tmux a -t session-name
 ```
+Kill server - fixes usually 
+```bash
+tmux kill-server
+```
 
 Kill session
 ```bash
