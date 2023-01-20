@@ -1,3 +1,8 @@
+## Yksittäisiä komentoja
+Paketin poistaminen muistista
+detach(package:ggplot2,unload=TRUE)
+
+
 ### purrr:map2
 Sama kuin pythonin zip
 
