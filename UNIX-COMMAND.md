@@ -1,5 +1,10 @@
 # Some unix commands
 
+## nc - open port 443
+```bash
+nc -nlvp 443
+```
+
 ## jq - JSON
 https://www.baeldung.com/linux/jq-command-json
 ```
