@@ -1,5 +1,14 @@
+Eteenpäin katsova
+```regex
+(?<!a)b
+```
 
-Hetujen etsiminen
+Taaksepäin katsova
+```regex
+ (?<!text)
+```
+
+Hetujen etsiminen R:ssä
 ```r
 (?:(?<=^)|(?<=[^\d]))[0-9]{6,6}[A-][0-9]{3,3}[0-9A-Z](?:(?=[^0-9A-Za-z])|(?=$))
 ```
