@@ -3,18 +3,23 @@
 ### Macro basics
 Here are the steps to convert your lines of text into the desired format using a Vim macro:
 
-    Open the text file in Vim by typing vim filename in the terminal, replacing "filename" with the name of your file.
-    Navigate to the first line of your text.
-    Press q to start recording a macro. Choose a register to store the macro by pressing any letter key, for example, a. This will start recording the macro in register a.
-    Press I to enter insert mode at the beginning of the line.
-    Type a double quotation mark " and press Esc to return to normal mode.
-    Press $ to navigate to the end of the line.
-    Press a to enter insert mode after the last character of the line.
-    Type a double quotation mark " followed by a comma ,.
-    Press Esc to return to normal mode.
-    Press j to move to the next line.
-    Press q again to stop recording the macro.
-    Now you can apply the macro to the remaining lines. If you have N-1 more lines to process, type N-1@a (replacing N with the total number of lines). This command will execute the macro stored in register a for the next N-1 lines.
+-    Open the text file in Vim by typing vim filename in the terminal, replacing "filename" with the name of your file.
+-    Navigate to the first line of your text.
+-    Press q to start recording a macro. Choose a register to store the macro by pressing any letter key, for example, a. This will start recording the macro in register a.
+-    Press I to enter insert mode at the beginning of the line.
+-    Type a double quotation mark " and press Esc to return to normal mode.
+-    Press $ to navigate to the end of the line.
+-    Press a to enter insert mode after the last character of the line.
+-    Type a double quotation mark " followed by a comma ,.
+-    Press Esc to return to normal mode.
+-    Press j to move to the next line.
+-    Press q again to stop recording the macro.
+-    Now you can apply the macro to the remaining lines. If you have N-1 more lines to process, type N-1@a (replacing N with the total number of lines). This command will execute the macro stored in register a for the next N-1 lines.
+
+Converted to .vimrc file
+```vim
+let @a='I"<Esc>A",<Esc>j'
+```
 
 ### Tab-hell
 ```vim
