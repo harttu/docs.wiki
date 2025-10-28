@@ -25,3 +25,8 @@ auth sufficient pam_u2f.so
 auth required pam_u2f.so
 ```
 
+Try
+```bash
+sudo ls
+``
+
